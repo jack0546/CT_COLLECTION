@@ -21,7 +21,16 @@ function formatMoney(amount, symbol = '₵') {
 }
 
 function qs(name) {
-  return new URLSearchParams(window.location.search).get(name);
+  // 1. Try to get it from the standard URL search (?slug=...)
+  let val = new URLSearchParams(window.location.search).get(name);
+  
+  // 2. If not found, check the hash fragment (#slug=...)
+  if (!val && window.location.hash) {
+    const hashStr = window.location.hash.replace('#', '?');
+    val = new URLSearchParams(hashStr).get(name);
+  }
+  
+  return val;
 }
 
 function escapeHtml(str) {

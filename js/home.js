@@ -21,7 +21,6 @@ function renderProductCard(product) {
   return `
     <div class="product-card">
       <a href="product.html?slug=${encodeURIComponent(product.slug)}" class="thumb">
-        <!-- FIXED: Added width and height to prevent layout shift -->
         <img src="${img}" alt="${escapeHtml(product.name)}" loading="lazy" width="400" height="500">
         ${hasSale ? '<span class="badge-sale">Sale</span>' : ''}
         ${!inStock ? '<span class="badge-oos">Out of Stock</span>' : ''}
@@ -60,7 +59,6 @@ async function mountHome() {
   
   const catGrid = document.getElementById('category-grid');
   if (catGrid) {
-    // FIXED: Added width and height to category images
     catGrid.innerHTML = cats.slice(0, 12).map(c => `
       <a class="category-card" href="shop.html?category=${encodeURIComponent(c.slug)}">
         <div class="thumb">

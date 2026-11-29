@@ -179,6 +179,7 @@
       resultsBox.innerHTML = data.map(p => {
         const img = p.variant_images?.[0]?.image_url || 'https://placehold.co/40x50?text=No+Img';
         const price = p.sale_price ?? p.base_price;
+        // FIXED: Use ?slug= here as well
         return `
           <a href="product.html?slug=${encodeURIComponent(p.slug)}" style="display:flex; align-items:center; gap:12px; padding:10px 12px; border-bottom:1px solid #f1f1f1; text-decoration:none; color:inherit; transition: background 0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='#fff'">
             <img src="${img}" style="width:40px; height:50px; object-fit:cover; border-radius:4px;">

@@ -163,6 +163,7 @@ async function loadRelatedProducts() {
     document.getElementById('related-grid').innerHTML = related.map(p => {
       const img = p.variant_images?.[0]?.image_url || 'https://placehold.co/400x500?text=No+Image';
       const price = p.sale_price ?? p.base_price;
+      // FIXED: Use ?slug=
       return `<a class="product-card" href="product.html?slug=${encodeURIComponent(p.slug)}"><div class="thumb"><img src="${img}" alt="${escapeHtml(p.name)}" loading="lazy" width="400" height="500"></div><h3>${p.name}</h3><div class="price">${formatMoney(price, currentSettings.currency_symbol)}</div></a>`;
     }).join('');
   }
